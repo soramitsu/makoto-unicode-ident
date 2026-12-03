@@ -1,0 +1,10 @@
+[package]
+name = "xid-reference"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+unicode-ident = "=1.0.27"

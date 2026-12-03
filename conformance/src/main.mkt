@@ -1,0 +1,26 @@
+fn main()
+    uses io
+{
+    let mut code: u32 = 0;
+    let mut previous: u64 = 0;
+    while code <= 0x10ffff
+        invariant code <= 0x110000
+        decreases 0x110000 - code
+    {
+        let mut flags: u64 = 0;
+        if unicode_ident::is_xid_start(code) {
+            flags |= 1;
+        }
+        if unicode_ident::is_xid_continue(code) {
+            flags |= 2;
+        }
+        if flags != previous {
+            print_uint(code as u64);
+            print_str(" ");
+            print_uint(flags);
+            println();
+            previous = flags;
+        }
+        code += 1;
+    }
+}

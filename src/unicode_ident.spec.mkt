@@ -1,0 +1,10 @@
+/// Unicode data version, encoded as major, minor, patch.
+pub fn unicode_version() -> [u8; 3];
+
+/// Unicode XID_Start. Non-scalar input returns false.
+pub fn is_xid_start(code: u32) -> bool
+    ensures result ==> code <= 0x10ffff && (code < 0xd800 || code > 0xdfff);
+
+/// Unicode XID_Continue. Non-scalar input returns false.
+pub fn is_xid_continue(code: u32) -> bool
+    ensures result ==> code <= 0x10ffff && (code < 0xd800 || code > 0xdfff);

@@ -1,0 +1,3 @@
+/// Bit zero is XID_Start, bit one is XID_Continue.
+pub fn properties(code: u32) -> u32
+    ensures result <= 3;
